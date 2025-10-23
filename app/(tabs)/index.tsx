@@ -1,75 +1,127 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+const colorsToApply = ['blue', 'red', 'green', 'yellow', 'purple', 'orange', 'pink', 'brown', 'gray', 'black', 'white'];
 
 export default function HomeScreen() {
+  const randomWidth = useSharedValue([100, 100]);
+  const randomOpacity = useSharedValue([1, 1]);
+  const randomHeight = useSharedValue([100, 100]);
+  const randomBorderRadius = useSharedValue([25, 25]);
+  const randomColor = useSharedValue([colorsToApply[0], colorsToApply[0]]);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      width: withTiming(randomWidth.value[0], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      opacity: withTiming(randomOpacity.value[0], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      height: withTiming(randomHeight.value[0], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      borderRadius: withTiming(randomBorderRadius.value[0], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      backgroundColor: withTiming(randomColor.value[0], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+    };
+  });
+
+  const animatedStyle2 = useAnimatedStyle(() => {
+    return {
+      width: withTiming(randomWidth.value[1], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      opacity: withTiming(randomOpacity.value[1], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      height: withTiming(randomHeight.value[1], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      borderRadius: withTiming(randomBorderRadius.value[1], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+      backgroundColor: withTiming(randomColor.value[1], {
+        duration: 300,
+        easing: Easing.bezier(0.5, 0.01, 0, 1),
+      }),
+    };
+  });
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView>
+      <View style={styles.container}>
+        <View style={styles.animationsContainer}>
+          <Animated.View style={[styles.redCube, animatedStyle]} />
+          <Animated.View style={[styles.redCube, animatedStyle2]} />
+        </View>
+        <TouchableOpacity
+          onPress={() => {
+            randomWidth.value = [Math.random() * 350, Math.random() * 350];
+            randomOpacity.value = [Math.random(), Math.random()];
+            randomHeight.value = [Math.random() * 350, Math.random() * 350];
+            randomBorderRadius.value = [Math.floor(Math.random() * 100), Math.floor(Math.random() * 100)];
+            randomColor.value = [
+              colorsToApply[Math.floor(Math.random() * colorsToApply.length)],
+              colorsToApply[Math.floor(Math.random() * colorsToApply.length)],
+            ];
+          }}
+          style={styles.button}
+        >
+          <Text style={styles.buttonText}>Animate</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    position: 'relative',
+    width: '100%',
+    height: '100%',
+    padding: 15,
+    paddingBottom: 60,
+  },
+  animationsContainer: {
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  button: {
+    width: 100,
+    height: 50,
+    backgroundColor: 'blue',
+    borderRadius: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  buttonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  redCube: {
+    width: 100,
+    height: 100,
+    backgroundColor: 'red',
+    shadowColor: 'black',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+    borderRadius: 25,
   },
 });
