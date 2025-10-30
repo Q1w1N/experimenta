@@ -38,6 +38,8 @@ yarn-error.*
 
 app-example
 
+!modules/**/ios/
+
 
 # Android
 android/

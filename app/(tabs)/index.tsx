@@ -1,5 +1,7 @@
-import { SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import AmazingLiveActivityModule from '@/modules/live-activity/src/AmazingLiveActivityModule';
+import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useSharedValue } from 'react-native-reanimated';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const colorsToApply = ['blue', 'red', 'green', 'yellow', 'purple', 'orange', 'pink', 'brown', 'gray', 'black', 'white'];
 
@@ -10,62 +12,28 @@ export default function HomeScreen() {
   const randomBorderRadius = useSharedValue([25, 25]);
   const randomColor = useSharedValue([colorsToApply[0], colorsToApply[0]]);
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      width: withTiming(randomWidth.value[0], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      opacity: withTiming(randomOpacity.value[0], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      height: withTiming(randomHeight.value[0], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      borderRadius: withTiming(randomBorderRadius.value[0], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      backgroundColor: withTiming(randomColor.value[0], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-    };
-  });
-
-  const animatedStyle2 = useAnimatedStyle(() => {
-    return {
-      width: withTiming(randomWidth.value[1], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      opacity: withTiming(randomOpacity.value[1], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      height: withTiming(randomHeight.value[1], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      borderRadius: withTiming(randomBorderRadius.value[1], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-      backgroundColor: withTiming(randomColor.value[1], {
-        duration: 300,
-        easing: Easing.bezier(0.5, 0.01, 0, 1),
-      }),
-    };
-  });
-
   return (
     <SafeAreaView>
       <View style={styles.container}>
         <View style={styles.animationsContainer}>
-          <Animated.View style={[styles.redCube, animatedStyle]} />
-          <Animated.View style={[styles.redCube, animatedStyle2]} />
+          <Pressable
+            onPress={() => {
+              AmazingLiveActivityModule?.startActivity('liveActivity', '🔥', 'STREAM VIEWERS SAY HI');
+            }}
+            style={({ pressed }) => {
+              return {
+                width: 100,
+                height: 50,
+                borderRadius: 25,
+                justifyContent: 'center',
+                alignItems: 'center',
+                color: 'white',
+                backgroundColor: pressed ? 'cyan' : 'magenta',
+              };
+            }}
+          >
+            <Text style={{ color: 'white', fontSize: 16, fontWeight: 'bold' }}>Hello</Text>
+          </Pressable>
         </View>
         <TouchableOpacity
           onPress={() => {
